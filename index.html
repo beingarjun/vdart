@@ -228,9 +228,15 @@
       const sendBtn = document.getElementById('chat-send');
       chatToggle.addEventListener('click', () => {
         if (chatWindow.style.display === 'flex') {
+          // Hide the chat when it is currently open
           chatWindow.style.display = 'none';
         } else {
+          // Show the chat window
           chatWindow.style.display = 'flex';
+          // greet user when chat window opens if no messages yet
+          if (chatMessages.innerHTML.trim() === '') {
+            appendMessage('bot', 'Hello! I am VDart AI assistant. How can I help you today?');
+          }
         }
       });
       function appendMessage(sender, text) {
@@ -245,6 +251,14 @@
         const text = userText.toLowerCase();
         if (text.includes('services')) {
           response = 'We offer digital consulting, AI solutions, data analytics, talent management and more. Visit our Services section for details.';
+        } else if (text.includes('industries')) {
+          response = 'We serve automotive & mobility, banking & finance, healthcare & life sciences, engineering & construction, and energy & utilities.';
+        } else if (text.includes('products') || text.includes('solutions')) {
+          response = 'Our products include VGO Fleet Management, V-Validate, LendSmart AI and VaartaX.';
+        } else if (text.includes('talent')) {
+          response = 'We provide talent management services to help you find and manage exceptional talent in the digital economy.';
+        } else if (text.includes('about')) {
+          response = 'VDart is a global technology and staffing company committed to helping organizations reimagine their businesses through digital solutions.';
         } else if (text.includes('contact')) {
           response = 'You can reach us via the Contact section below or email us at info@vdart.com.';
         } else if (text.includes('hello') || text.includes('hi')) {
@@ -252,6 +266,7 @@
         } else {
           response = 'Thanks for reaching out! A member of our team will get back to you soon.';
         }
+        // Delay the bot reply slightly to simulate thinking
         setTimeout(() => appendMessage('bot', response), 800);
       }
       sendBtn.addEventListener('click', () => {
